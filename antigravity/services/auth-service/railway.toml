@@ -1,0 +1,13 @@
+[build]
+builder = "@railwayapp/nixpacks"
+
+[build.buildCommand]
+value = "pnpm --filter @antigravity/auth-service build"
+
+[deploy]
+startCommand = "node services/auth-service/dist/index.js"
+restartPolicyType = "on_failure"
+restartPolicyMaxRetries = 3
+
+[variables]
+PORT = "3001"
